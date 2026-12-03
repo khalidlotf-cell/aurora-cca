@@ -9,9 +9,9 @@
 header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:rgba(20,12,14,.85);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
 .logo{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.14em;font-size:13px}
 nav{display:flex;gap:26px;font-size:14px;color:var(--gris)}nav a[aria-current]{color:var(--blanc)}nav a:hover{color:var(--aurore)}
-.intro{position:relative;padding:72px 5vw 30px;overflow:hidden}.intro>*{position:relative;max-width:900px}
+.intro{position:relative;padding:72px 5vw 30px}body{position:relative;isolation:isolate;min-height:100vh}.glow{position:absolute;left:0;right:0;top:120px;height:520px;background:radial-gradient(45% 50% at 60% 50%,rgba(255,200,145,.18),rgba(232,149,94,.08) 50%,transparent 75%);filter:blur(20px);z-index:-1;pointer-events:none}.intro>*{position:relative;max-width:900px}
 .intro:before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 1px,transparent 1px 14px);-webkit-mask-image:linear-gradient(180deg,#000,transparent);mask-image:linear-gradient(180deg,#000,transparent)}
-.intro:after{content:"";position:absolute;left:50%;bottom:-260px;width:1100px;height:420px;transform:translateX(-30%);background:radial-gradient(closest-side,rgba(255,200,145,.26),rgba(232,149,94,.14) 45%,transparent);filter:blur(30px);pointer-events:none}
+
 .kicker{font-size:12px;letter-spacing:.16em;color:var(--aurore);display:flex;align-items:center;gap:10px;text-transform:uppercase}
 .kicker i{width:8px;height:8px;border-radius:50%;background:var(--aurore);box-shadow:0 0 10px var(--aurore)}
 h1{font-size:clamp(38px,6vw,72px);line-height:1;margin:18px 0;letter-spacing:-.035em;padding-bottom:4px;background:linear-gradient(180deg,#fff 50%,rgba(255,200,145,.6));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -23,7 +23,7 @@ h1 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:
 .filtres{display:flex;gap:8px;flex-wrap:wrap;padding:24px 5vw 8px}
 .filtres button{font:inherit;font-size:13px;color:var(--gris);background:transparent;border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:8px 14px;cursor:pointer}
 .filtres button[aria-pressed=true]{color:var(--nuit);background:var(--aurore);border-color:var(--aurore)}
-.liste{padding:12px 5vw 80px;display:grid;gap:16px}
+.liste{padding:12px 5vw 80px;min-height:40vh;display:grid;gap:16px}
 .inc{background:var(--nuit-2);border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden}
 .inc .h{display:grid;grid-template-columns:1fr auto;gap:12px;padding:20px 22px 14px;align-items:start}
 .inc h2{margin:6px 0 4px;font-size:22px;letter-spacing:-.02em}
@@ -49,6 +49,7 @@ footer{padding:28px 5vw;border-top:1px solid rgba(255,255,255,.06);font-size:13p
 </style></head><body>
 <header><a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" fill="none" stroke="#F4F6FB" stroke-width="2"/><ellipse cx="16" cy="16" rx="15" ry="5" fill="none" stroke="#FFC891" stroke-width="2" transform="rotate(-20 16 16)"/><circle cx="16" cy="16" r="3" fill="#F2A65A"/></svg><span>CCA · COMMUNICATION</span></a>
 <nav><a href="index.html">Accueil</a><a href="galerie.html">Galerie</a><a href="journal.html" aria-current="page">Journal de bord</a></nav></header>
+<div class="glow" aria-hidden="true"></div>
 <section class="intro"><div class="kicker"><i></i>Odyssey IV · systèmes de bord</div>
 <h1>Journal de bord <em>technique</em></h1>
 <p>Chaque incident à bord de l'Odyssey IV est publié ici, avec sa gravité, son statut et son suivi heure par heure. Nous le mettons à jour à chaque nouvelle information.</p></section>
@@ -57,6 +58,25 @@ footer{padding:28px 5vw;border-top:1px solid rgba(255,255,255,.06);font-size:13p
 <button data-f="tous" aria-pressed="true">Tous</button><button data-f="en-cours" aria-pressed="false">En cours</button><button data-f="resolu" aria-pressed="false">Résolus</button></div>
 <main class="liste" id="liste" aria-live="polite"></main>
 <footer><span>Cellule de communication du CCA · Mission AURORA</span><span>Heures en UTC · données : incidents.json</span></footer>
+<script type="application/json" id="secours">[
+  {
+    "id": "INC-001",
+    "titre": "Défaillance d'un capteur thermique",
+    "module": "Module 3 · Laboratoire scientifique",
+    "debut": "2079-12-03T10:00:00Z",
+    "finPrevue": "2079-12-03T14:00:00Z",
+    "gravite": "faible",
+    "statut": "en-cours",
+    "impact": "Négligeable. Capteur redondant : le capteur de secours assure la mesure. Les opérations continuent.",
+    "equipe": "Spc. T. Wong (ingénieure de bord), Spc. N. Davis",
+    "resolution": "Remplacement du capteur défaillant. Durée estimée : 4 heures.",
+    "suivi": [
+      {"heure": "2079-12-03T10:00:00Z", "texte": "Alerte : défaillance du capteur thermique du module 3."},
+      {"heure": "2079-12-03T10:10:00Z", "texte": "Diagnostic en cours. Le capteur de secours prend le relais."},
+      {"heure": "2079-12-03T10:30:00Z", "texte": "Intervention lancée par la Spc. T. Wong et le Spc. N. Davis."}
+    ]
+  }
+]</script>
 <script>
 const G={faible:'Faible',moyenne:'Moyenne',haute:'Haute'},S={'en-cours':'En cours','resolu':'Résolu'};
 const fmt=d=>{const x=new Date(d);return x.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'})+' · '+x.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC'};
@@ -71,8 +91,8 @@ function carte(i){const p=avancement(i);return `<article class="inc"><div class=
 <details open><summary>Suivi heure par heure (${i.suivi.length})</summary><ol class="tl">${i.suivi.map(s=>`<li><time>${hh(s.heure)} UTC</time>${s.texte}</li>`).join('')}</ol></details></article>`}
 function rendre(){const l=data.filter(i=>filtre==='tous'||i.statut===filtre).sort((a,b)=>new Date(b.debut)-new Date(a.debut));
 document.getElementById('liste').innerHTML=l.length?l.map(carte).join(''):'<p class="vide">Aucun incident dans cette catégorie.</p>';
-const ec=data.filter(i=>i.statut==='en-cours').length;
-document.getElementById('stats').innerHTML=`<div class="stat"><b>${data.length}</b><span>Incidents au total</span></div><div class="stat"><b>${ec}</b><span>En cours</span></div><div class="stat"><b>${data.length-ec}</b><span>Résolus</span></div><div class="stat"><b>${data.filter(i=>i.gravite==='haute').length}</b><span>Gravité haute</span></div>`}
+const ec=data.filter(i=>i.statut==='en-cours').length;const maj=data.flatMap(i=>i.suivi.map(s=>s.heure)).sort().pop();const proch=data.filter(i=>i.statut==='en-cours').map(i=>i.finPrevue).sort()[0];
+document.getElementById('stats').innerHTML=`<div class="stat"><b>${data.length}</b><span>Incidents publiés</span></div><div class="stat"><b>${ec}</b><span>En cours</span></div><div class="stat"><b>${maj?hh(maj):'-'}</b><span>Dernière mise à jour (UTC)</span></div><div class="stat"><b>${proch?hh(proch):'-'}</b><span>Prochain point (UTC)</span></div>`}
 document.querySelectorAll('.filtres button').forEach(b=>b.onclick=()=>{filtre=b.dataset.f;document.querySelectorAll('.filtres button').forEach(x=>x.setAttribute('aria-pressed',x===b));rendre()});
-fetch('incidents.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{data=d;rendre()}).catch(()=>{document.getElementById('liste').innerHTML='<p class="vide">Journal momentanément indisponible.</p>'});
+fetch('incidents.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{data=d;rendre()}).catch(()=>{try{data=JSON.parse(document.getElementById('secours').textContent);rendre()}catch(e){document.getElementById('liste').innerHTML='<p class="vide">Journal momentanément indisponible.</p>'}});
 </script></body></html>
