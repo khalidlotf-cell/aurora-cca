@@ -1,0 +1,39 @@
+/* Mode COM-DEGRAD : tempête solaire. Actif quand <html> a la classe .com-degrad */
+.cd-bandeau{display:none}
+.com-degrad .cd-bandeau{display:flex;position:sticky;top:0;z-index:50;gap:18px;align-items:center;flex-wrap:wrap;padding:10px 5vw;background:repeating-linear-gradient(135deg,#3a1206 0 12px,#2a0d05 12px 24px);border-bottom:1px solid #F06B55;color:#FFD9C9;font:500 13px/1.3 'Geist',system-ui,sans-serif;letter-spacing:.02em}
+.cd-bandeau .cd-etat{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.14em;color:#FF8E76}
+.cd-bandeau .cd-etat i{width:9px;height:9px;border-radius:50%;background:#F06B55;box-shadow:0 0 10px #F06B55;animation:cdPulse 1.1s steps(2) infinite}
+.cd-bandeau .cd-bars{display:inline-flex;gap:2px;align-items:flex-end;height:14px;margin-right:4px}
+.cd-bandeau .cd-bars b{width:3px;background:#FF8E76;border-radius:1px}.cd-bandeau .cd-bars b:nth-child(1){height:4px}.cd-bandeau .cd-bars b:nth-child(2){height:7px;opacity:.25}.cd-bandeau .cd-bars b:nth-child(3){height:10px;opacity:.25}.cd-bandeau .cd-bars b:nth-child(4){height:14px;opacity:.25}
+.cd-bandeau .cd-info{display:flex;gap:16px;flex-wrap:wrap;color:#F5C2B3}.cd-bandeau .cd-info b{color:#fff;font-weight:600}
+.cd-bandeau button{margin-left:auto;font:inherit;font-size:12px;color:#fff;background:transparent;border:1px solid rgba(255,217,201,.5);border-radius:99px;padding:6px 12px;cursor:pointer}
+.cd-bandeau button:hover,.cd-bandeau button:focus-visible{background:#FFD9C9;color:#2a0d05;outline:none}
+.cd-retour{position:fixed;right:18px;bottom:18px;z-index:50;font:500 12px 'Geist',system-ui,sans-serif;color:#FFC891;background:rgba(20,12,14,.9);border:1px solid rgba(255,200,145,.4);border-radius:99px;padding:8px 14px;cursor:pointer}
+.com-degrad .cd-retour{display:none}
+.com-degrad header{top:41px}
+/* grain et lignes de balayage */
+.com-degrad body:after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:cdGrain .4s steps(4) infinite}
+.com-degrad body:before{content:"";position:fixed;inset:0;z-index:41;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+/* titres : décalage RVB par à-coups */
+.com-degrad [data-cd]{position:relative}
+.com-degrad [data-cd]:before,.com-degrad [data-cd]:after{content:attr(data-cd);position:absolute;inset:0;pointer-events:none;-webkit-text-fill-color:currentColor;background:none}
+.com-degrad [data-cd]:before{color:rgba(240,107,85,.75);animation:cdSlice1 3.2s steps(1) infinite}
+.com-degrad [data-cd]:after{color:rgba(120,210,255,.6);animation:cdSlice2 2.7s steps(1) infinite}
+/* images : réception partielle à 10 % du débit */
+.com-degrad .carte img,.com-degrad .lb img{animation:cdRecu 2.6s steps(14) both,cdJitter 5s steps(1) infinite 2.6s;filter:saturate(.75) contrast(1.08)}
+.com-degrad .carte .img:before{content:"RÉCEPTION PARTIELLE";position:absolute;z-index:2;top:10px;left:10px;font:600 10px 'Geist',sans-serif;letter-spacing:.14em;color:#FF8E76;background:rgba(20,8,6,.75);padding:4px 7px;border-radius:3px}
+.cd-corrompu{color:#FF8E76}
+@keyframes cdPulse{50%{opacity:.2}}
+@keyframes cdGrain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+@keyframes cdSlice1{0%,88%,100%{clip-path:inset(0 0 100% 0);transform:none}90%{clip-path:inset(18% 0 58% 0);transform:translate(-6px,0)}94%{clip-path:inset(62% 0 12% 0);transform:translate(5px,0)}}
+@keyframes cdSlice2{0%,84%,100%{clip-path:inset(0 0 100% 0);transform:none}86%{clip-path:inset(40% 0 35% 0);transform:translate(6px,0)}91%{clip-path:inset(8% 0 80% 0);transform:translate(-4px,0)}}
+@keyframes cdRecu{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes cdJitter{0%,93%,100%{transform:none}94%{transform:translateX(-8px) skewX(-3deg)}96%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.com-degrad *,.com-degrad body:after{animation:none!important}.com-degrad [data-cd]:before,.com-degrad [data-cd]:after{display:none}}
+@media(max-width:640px){.com-degrad .cd-bandeau{gap:8px;font-size:12px}.cd-bandeau button{margin-left:0}.com-degrad header{position:relative;top:0}}
+.com-degrad h1{filter:drop-shadow(2px 0 rgba(240,107,85,.45)) drop-shadow(-2px 0 rgba(120,210,255,.35))}
+.com-degrad .carte{overflow:hidden}
+.com-degrad .carte:after{content:"";position:absolute;left:0;right:0;height:18px;top:-20px;z-index:3;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 2px,transparent 2px 5px),linear-gradient(180deg,transparent,rgba(240,107,85,.25),transparent);mix-blend-mode:screen;animation:cdBande 4.5s linear infinite}
+.com-degrad .carte:nth-child(2n):after{animation-delay:-2s;animation-duration:6s}
+@keyframes cdBande{0%{top:-20px}60%,100%{top:110%}}
+@media(prefers-reduced-motion:reduce){.com-degrad .carte:after{display:none}}

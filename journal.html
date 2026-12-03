@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Journal de bord technique · Odyssey IV · CCA</title>
+<link rel="stylesheet" href="com-degrad.css"><script src="com-degrad.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap">
 <style>
@@ -58,25 +59,7 @@ footer{padding:28px 5vw;border-top:1px solid rgba(255,255,255,.06);font-size:13p
 <button data-f="tous" aria-pressed="true">Tous</button><button data-f="en-cours" aria-pressed="false">En cours</button><button data-f="resolu" aria-pressed="false">Résolus</button></div>
 <main class="liste" id="liste" aria-live="polite"></main>
 <footer><span>Cellule de communication du CCA · Mission AURORA</span><span>Heures en UTC · mis à jour par le CCA</span></footer>
-<script type="application/json" id="secours">[
-  {
-    "id": "INC-001",
-    "titre": "Défaillance d'un capteur thermique",
-    "module": "Module 3 · Laboratoire scientifique",
-    "debut": "2079-12-03T10:00:00Z",
-    "finPrevue": "2079-12-03T14:00:00Z",
-    "gravite": "faible",
-    "statut": "en-cours",
-    "impact": "Négligeable. Capteur redondant : le capteur de secours assure la mesure. Les opérations continuent.",
-    "equipe": "Spc. T. Wong (ingénieure de bord), Spc. N. Davis",
-    "resolution": "Remplacement du capteur défaillant. Durée estimée : 4 heures.",
-    "suivi": [
-      {"heure": "2079-12-03T10:00:00Z", "texte": "Alerte : défaillance du capteur thermique du module 3."},
-      {"heure": "2079-12-03T10:10:00Z", "texte": "Diagnostic en cours. Le capteur de secours prend le relais."},
-      {"heure": "2079-12-03T10:30:00Z", "texte": "Intervention lancée par la Spc. T. Wong et le Spc. N. Davis."}
-    ]
-  }
-]</script>
+<script type="application/json" id="secours">[{"id": "INC-001", "titre": "Défaillance d'un capteur thermique", "module": "Module 3 · Laboratoire scientifique", "debut": "2079-12-03T10:00:00Z", "finPrevue": "2079-12-03T14:00:00Z", "gravite": "faible", "statut": "resolu", "impact": "Négligeable. Capteur redondant : le capteur de secours assure la mesure. Les opérations continuent.", "equipe": "Spc. T. Wong (ingénieure de bord), Spc. N. Davis", "resolution": "Remplacement du capteur défaillant. Durée estimée : 4 heures.", "suivi": [{"heure": "2079-12-03T10:00:00Z", "texte": "Alerte : défaillance du capteur thermique du module 3."}, {"heure": "2079-12-03T10:10:00Z", "texte": "Diagnostic en cours. Le capteur de secours prend le relais."}, {"heure": "2079-12-03T10:30:00Z", "texte": "Intervention lancée par la Spc. T. Wong et le Spc. N. Davis."}, {"heure": "2079-12-03T14:00:00Z", "texte": "Capteur remplacé. Les mesures thermiques du module 3 sont normales. Incident clos."}], "fin": "2079-12-03T14:00:00Z"}, {"id": "INC-002", "titre": "Tempête solaire : communications dégradées", "module": "Liaison Terre – Odyssey IV", "debut": "2079-12-03T14:45:00Z", "finPrevue": "2079-12-03T21:45:00Z", "gravite": "moyenne", "statut": "en-cours", "impact": "Débit des communications réduit à 10 %. Messages courts et prioritaires uniquement. L'équipage est protégé par le bouclier anti-radiations.", "equipe": "Spc. N. Davis (officier communications), CCA", "resolution": "Protocole COM-DEGRAD activé jusqu'à la fin de la tempête. Durée estimée : 6 à 8 heures.", "suivi": [{"heure": "2079-12-03T14:00:00Z", "texte": "Alerte : tempête solaire de classe M4 détectée."}, {"heure": "2079-12-03T14:05:00Z", "texte": "L'équipage confirme et passe en économie de bande passante."}, {"heure": "2079-12-03T14:45:00Z", "texte": "Début de la perturbation. Protocole COM-DEGRAD actif."}]}]</script>
 <script>
 const G={faible:'Faible',moyenne:'Moyenne',haute:'Haute'},S={'en-cours':'En cours','resolu':'Résolu'};
 const fmt=d=>{const x=new Date(d);return x.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'UTC'})+' · '+x.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',timeZone:'UTC'})+' UTC'};
