@@ -16,7 +16,7 @@
     document.querySelectorAll('h1,h2').forEach(h=>h.setAttribute('data-cd',h.textContent));
     new MutationObserver(()=>document.querySelectorAll('h1,h2').forEach(h=>{if(h.getAttribute('data-cd')!==h.textContent)h.setAttribute('data-cd',h.textContent)})).observe(document.body,{childList:true,subtree:true});
     const calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const G='▒░▓█#%&/\\';let t1=null,t2=null;
+    const G='#%&/\\*?$@';let t1=null,t2=null;
     function corrompre(){
       const els=[...document.querySelectorAll('main p, main h2, .intro p, .meta, dd')].filter(e=>e.offsetParent&&e.children.length===0&&e.textContent.length>12);
       if(!els.length)return;const e=els[Math.floor(Math.random()*els.length)];const o=e.textContent;
