@@ -1,0 +1,19 @@
+[
+  {
+    "id": "INC-001",
+    "titre": "Défaillance d'un capteur thermique",
+    "module": "Module 3 · Laboratoire scientifique",
+    "debut": "2079-12-03T10:00:00Z",
+    "finPrevue": "2079-12-03T14:00:00Z",
+    "gravite": "faible",
+    "statut": "en-cours",
+    "impact": "Négligeable. Capteur redondant : le capteur de secours assure la mesure. Les opérations continuent.",
+    "equipe": "Spc. T. Wong (ingénieure de bord), Spc. N. Davis",
+    "resolution": "Remplacement du capteur défaillant. Durée estimée : 4 heures.",
+    "suivi": [
+      {"heure": "2079-12-03T10:00:00Z", "texte": "Alerte : défaillance du capteur thermique du module 3."},
+      {"heure": "2079-12-03T10:10:00Z", "texte": "Diagnostic en cours. Le capteur de secours prend le relais."},
+      {"heure": "2079-12-03T10:30:00Z", "texte": "Intervention lancée par la Spc. T. Wong et le Spc. N. Davis."}
+    ]
+  }
+]
