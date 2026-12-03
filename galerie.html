@@ -39,12 +39,44 @@ h1{font-size:clamp(38px,6vw,72px);line-height:1;margin:18px 0;letter-spacing:-.0
 footer{position:relative;padding:28px 5vw;border-top:1px solid rgba(255,255,255,.06);font-size:13px;color:var(--gris);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 @media(max-width:640px){header{padding:14px 5vw}.logo span{display:none}nav{gap:14px;font-size:13px}.prec,.suiv{top:auto;bottom:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.survol{position:relative;margin:10px 5vw 26px;border-radius:14px;overflow:hidden;background:#170E10;border:1px solid rgba(255,255,255,.06)}
+.survol svg{display:block;width:100%;height:auto}
+.survol .hd{position:absolute;left:22px;top:18px;right:22px;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;color:var(--aurore);pointer-events:none}
+.survol .hd span:last-child{color:var(--gris)}
+.pt{cursor:pointer}.pt circle.r{transition:r .3s}.pt text{font:600 13px Geist,sans-serif;fill:#F4F6FB}
+.pt:hover circle.r,.pt.on circle.r{r:16}
+.pt.on circle.c{fill:#FFC891}
+.frise{display:flex;align-items:center;gap:18px;padding:14px 22px 20px;border-top:1px solid rgba(255,255,255,.06);flex-wrap:wrap}
+.frise label{font-size:12px;letter-spacing:.12em;color:var(--gris);text-transform:uppercase}
+.frise input{flex:1;min-width:200px;accent-color:#F2A65A}
+.frise output{font-variant-numeric:tabular-nums;font-size:14px;color:var(--blanc);min-width:230px}
+.frise button{font:inherit;font-size:13px;color:var(--nuit);background:var(--aurore);border:0;border-radius:99px;padding:8px 14px;cursor:pointer}
+.carte.on{border-color:rgba(255,200,145,.8)!important;box-shadow:0 0 0 1px rgba(255,200,145,.5),0 10px 40px rgba(242,166,90,.18)}
+.carte .num{position:absolute;z-index:2;top:12px;right:12px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px Geist,sans-serif;background:rgba(20,12,14,.75);border:1px solid var(--aurore);color:var(--aurore)}
+.carte img{transition:clip-path 1.2s steps(12)}.carte.dec img{clip-path:inset(0 0 100% 0)}
+@media(prefers-reduced-motion:reduce){.carte.dec img{clip-path:none}}
 </style></head><body>
 <header><a class="logo" href="index.html"><svg width="26" height="26" viewBox="0 0 32 32"><circle cx="16" cy="16" r="9" fill="none" stroke="#F4F6FB" stroke-width="2"/><ellipse cx="16" cy="16" rx="15" ry="5" fill="none" stroke="#FFC891" stroke-width="2" transform="rotate(-20 16 16)"/><circle cx="16" cy="16" r="3" fill="#F2A65A"/></svg><span>CCA · COMMUNICATION</span></a>
 <nav><a href="index.html">Accueil</a><a href="galerie.html" aria-current="page">Galerie</a><a href="journal.html">Journal de bord</a></nav></header>
 <section class="intro"><div class="ghost" aria-hidden="true">452c</div><div class="kicker"><i></i>TRANSMISSION ODYSSEY IV · 03.12.2079</div>
 <h1>Premières images de <span style="white-space:nowrap">Kepler-452c</span></h1>
-<p>Ce matin, l'Odyssey IV a survolé la zone Alpha à basse altitude. Voici les premiers clichés reçus au Centre de Contrôle Aurora.</p><blockquote class="cit">« Les écrans ne préparent pas à ça. Vue d'ici, la vallée d'Aurelia est immense. »<span>Lt. A. Laurent, pilote EVA</span></blockquote></section>
+<p>Ce matin, l'Odyssey IV a survolé la zone Alpha à basse altitude. Suivez sa trajectoire sur la carte : chaque point marque l'endroit où une photo a été prise.</p><blockquote class="cit">« Les écrans ne préparent pas à ça. Vue d'ici, la vallée d'Aurelia est immense. »<span>Lt. A. Laurent, pilote EVA</span></blockquote></section>
+<section class="survol" id="survol" aria-label="Carte du survol de la zone Alpha">
+<div class="hd"><span>CARTE DU SURVOL · ZONE ALPHA</span><span>Trajectoire de l'Odyssey IV · 08h41 – 08h55 UTC</span></div>
+<svg viewBox="0 0 1200 420" role="img" aria-label="Trajectoire du survol et points de prise de vue">
+<defs><radialGradient id="sv" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#3a1f17"/><stop offset="1" stop-color="#170E10"/></radialGradient>
+<pattern id="hh" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="rgba(255,255,255,.035)"/></pattern></defs>
+<rect width="1200" height="420" fill="url(#sv)"/><rect width="1200" height="420" fill="url(#hh)"/><defs><linearGradient id="nuit" x1="0" x2="1"><stop offset="0" stop-color="#05030A" stop-opacity="0"/><stop offset="1" stop-color="#05030A" stop-opacity=".85"/></linearGradient></defs><rect x="900" width="300" height="420" fill="url(#nuit)"/><text x="1010" y="395" fill="rgba(156,200,255,.45)" font-family="Instrument Serif" font-style="italic" font-size="22">côté nuit</text>
+<g fill="none" stroke="rgba(255,200,145,.16)" stroke-width="1.2" id="niv"></g>
+<text x="110" y="395" fill="rgba(255,200,145,.35)" font-family="Instrument Serif" font-style="italic" font-size="26">vallée d'Aurelia</text>
+<text x="410" y="270" fill="rgba(255,200,145,.35)" font-family="Instrument Serif" font-style="italic" font-size="22">crêtes nord</text>
+<text x="690" y="245" fill="rgba(255,200,145,.35)" font-family="Instrument Serif" font-style="italic" font-size="22">plateau est</text>
+<path id="traj" d="M40 330 C 260 300, 330 200, 470 210 S 700 120, 820 180 S 1020 300, 1160 120" fill="none" stroke="#FFC891" stroke-width="2" stroke-dasharray="7 7" opacity=".8"/>
+<circle id="ship" r="7" fill="#fff" stroke="#F2A65A" stroke-width="3"/>
+<g id="pts"></g></svg>
+<div class="frise"><label for="t">Rejouer le survol</label><input id="t" type="range" min="0" max="1000" value="0"><output id="to">08h41 UTC</output><button type="button" id="play">Lecture</button></div>
+</section>
 <main class="grille" id="grille"></main>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image agrandie"><button class="fermer" aria-label="Fermer">✕</button><button class="prec" aria-label="Image précédente">‹</button><button class="suiv" aria-label="Image suivante">›</button><img alt=""><div class="leg"><h2></h2><div class="meta"></div></div></div>
 <div class="domeG" aria-hidden="true"></div><footer><span>Cellule de communication du CCA · Mission AURORA</span><span>Visuels : générés avec ChatGPT sur consignes de l'équipe</span></footer>
@@ -65,4 +97,24 @@ let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passi
 lb.querySelector('.fermer').onclick=close;lb.querySelector('.prec').onclick=()=>show(cur-1);lb.querySelector('.suiv').onclick=()=>show(cur+1);
 lb.addEventListener('click',e=>{if(e.target===lb)close()});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('ouvert'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const b=[...lb.querySelectorAll('button')],i=b.indexOf(document.activeElement);e.preventDefault();b[(i+(e.shiftKey?-1:1)+b.length)%b.length].focus()}if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+
+// --- carte du survol ---
+(function(){
+ const svg=document.querySelector('#survol svg'),traj=document.getElementById('traj'),ship=document.getElementById('ship'),L=traj.getTotalLength();
+ // courbes de niveau dessinées en code
+ const niv=document.getElementById('niv');let d='';
+ [[170,320,170,66],[170,320,115,44],[170,320,62,24],[460,190,130,48],[460,190,76,28],[730,170,140,52],[730,170,84,30]].forEach(([cx,cy,rx,ry])=>{let p='';for(let a=0;a<=360;a+=12){const k=1+.12*Math.sin(a*3*Math.PI/180)+.06*Math.cos(a*5*Math.PI/180);const x=cx+rx*k*Math.cos(a*Math.PI/180),y=cy+ry*k*Math.sin(a*Math.PI/180);p+=(a?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}d+=`<path d="${p}Z"/>`});niv.innerHTML=d;
+ const T0=41,T1=55;const minutes=[41,43,46,49,55];const pos=minutes.map(m=>(m-T0)/(T1-T0));
+ const pts=document.getElementById('pts');
+ pos.forEach((f,i)=>{const P=traj.getPointAtLength(f*L);pts.insertAdjacentHTML('beforeend',`<g class="pt" data-i="${i}" tabindex="0" role="button" aria-label="Voir : ${imgs[i].t}"><circle class="r" cx="${P.x}" cy="${P.y}" r="12" fill="rgba(255,200,145,.15)" stroke="#FFC891"/><circle class="c" cx="${P.x}" cy="${P.y}" r="4" fill="#F2A65A"/><text x="${P.x+16}" y="${P.y-14}">${i+1}</text></g>`)});
+ const cartes=[...document.querySelectorAll('.carte')];cartes.forEach((c,i)=>c.querySelector('.img').insertAdjacentHTML('beforeend',`<span class="num">${i+1}</span>`));
+ const t=document.getElementById('t'),out=document.getElementById('to');
+ function maj(v){const f=v/1000;const P=traj.getPointAtLength(f*L);ship.setAttribute('cx',P.x);ship.setAttribute('cy',P.y);const m=T0+f*(T1-T0);out.textContent=`08h${String(Math.floor(m)).padStart(2,'0')} UTC`;let k=-1;pos.forEach((p,i)=>{if(f>=p-0.001)k=i});cartes.forEach((c,i)=>c.classList.toggle('on',i===k));pts.querySelectorAll('.pt').forEach((g,i)=>g.classList.toggle('on',i===k));if(k>=0)out.textContent+=` · photo ${k+1} : ${imgs[k].t}`}
+ t.addEventListener('input',()=>maj(+t.value));maj(0);
+ let anim=null;document.getElementById('play').onclick=function(){if(anim){cancelAnimationFrame(anim);anim=null;this.textContent='Lecture';return}this.textContent='Pause';if(+t.value>=1000)t.value=0;const go=()=>{t.value=Math.min(1000,+t.value+4);maj(+t.value);if(+t.value<1000)anim=requestAnimationFrame(go);else{anim=null;this.textContent='Lecture'}};go()};
+ pts.addEventListener('click',e=>{const g=e.target.closest('.pt');if(g)show(+g.dataset.i)});
+ pts.addEventListener('keydown',e=>{if(e.key==='Enter'){const g=e.target.closest('.pt');if(g)show(+g.dataset.i)}});
+ // décodage à l'arrivée à l'écran
+ if('IntersectionObserver' in window){cartes.forEach(c=>c.classList.add('dec'));const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('dec');io.unobserve(e.target)}}),{threshold:.2});cartes.forEach(c=>io.observe(c))}
+})();
 </script></body></html>

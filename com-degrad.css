@@ -12,7 +12,7 @@
 .com-degrad .cd-retour{display:none}
 .com-degrad header{top:41px}
 /* grain et lignes de balayage */
-.com-degrad body:after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:cdGrain .4s steps(4) infinite}
+.com-degrad body:after{content:"";position:fixed;inset:-50%;z-index:40;pointer-events:none;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:cdGrain .4s steps(4) infinite}
 .com-degrad body:before{content:"";position:fixed;inset:0;z-index:41;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
 /* titres : décalage RVB par à-coups */
 .com-degrad [data-cd]{position:relative}

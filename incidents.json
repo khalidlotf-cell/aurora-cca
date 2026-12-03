@@ -35,12 +35,12 @@
     "titre": "Tempête solaire : communications dégradées",
     "module": "Liaison Terre – Odyssey IV",
     "debut": "2079-12-03T14:45:00Z",
-    "finPrevue": "2079-12-03T21:45:00Z",
+    "finPrevue": "2079-12-03T20:45:00Z",
     "gravite": "moyenne",
     "statut": "en-cours",
     "impact": "Débit des communications réduit à 10 %. Messages courts et prioritaires uniquement. L'équipage est protégé par le bouclier anti-radiations.",
     "equipe": "Spc. N. Davis (officier communications), CCA",
-    "resolution": "Protocole COM-DEGRAD activé jusqu'à la fin de la tempête. Durée estimée : 6 à 8 heures.",
+    "resolution": "Protocole COM-DEGRAD activé jusqu'à la fin de la tempête. Durée estimée : 6 à 8 heures (retour entre 20h45 et 22h45 UTC). Point de situation toutes les deux heures.",
     "suivi": [
       {
         "heure": "2079-12-03T14:00:00Z",
@@ -54,6 +54,7 @@
         "heure": "2079-12-03T14:45:00Z",
         "texte": "Début de la perturbation. Protocole COM-DEGRAD actif."
       }
-    ]
+    ],
+    "prochainPoint": "2079-12-03T16:45:00Z"
   }
 ]
